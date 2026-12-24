@@ -22,3 +22,8 @@ data/creditcard.csv
 
 # Serialized models (pkl excluded, joblib tracked for CI/CD)
 *.pkl
+
+# Frontend dependencies & build output
+web/node_modules/
+web/dist/
+node_modules/

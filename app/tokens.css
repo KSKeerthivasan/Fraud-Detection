@@ -1,0 +1,754 @@
+/* ==========================================================================
+   SET-002 — Deep Sapphire Risk Terminal
+   Semantic Design Tokens & Component Styles (WCAG AA Verified)
+   Sources: Live Pinterest Discovery (2026-12-24)
+   - Deep Sapphire (#131A28) / Marine Blue (#273F5C) — pin/1134625699898812809
+   - Parchment White (#F4F5F7) / Publisher Blue (#2563EB) — pin/187180928261221983
+   - Business Blue (#2F4157) — pin/990932724272275856
+   - Scooter Teal (#2F9D94) — pin/789818853410009665
+   - Crimson Alert (#C62C60) / Amber Warning (#FA8617) — pin/461196818107986508
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  /* Semantic Color System */
+  --bg-canvas: #0B0F17;
+  --bg-surface: #131A28;
+  --bg-surface-elevated: #1B2436;
+  --bg-track: #0F1521;
+
+  --border-subtle: #243044;
+  --border-strong: #2F4157;
+  --border-hover: #3B4E6B;
+
+  --text-primary: #F4F5F7;
+  --text-secondary: #CBD5E1;
+  --text-muted: #93A2B7;
+
+  --accent-primary: #2563EB;
+  --accent-primary-hover: #1D4ED8;
+  --accent-primary-soft: rgba(37, 99, 235, 0.14);
+  --accent-teal: #2F9D94;
+
+  --status-safe: #22C55E;
+  --status-safe-bg: rgba(34, 197, 94, 0.12);
+  --status-safe-border: rgba(34, 197, 94, 0.32);
+
+  --status-warn: #FA8617;
+  --status-warn-bg: rgba(250, 134, 23, 0.12);
+  --status-warn-border: rgba(250, 134, 23, 0.35);
+
+  --status-fraud: #E11D48;
+  --status-fraud-core: #C62C60;
+  --status-fraud-bg: rgba(198, 44, 96, 0.14);
+  --status-fraud-border: rgba(225, 29, 72, 0.40);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(1.35rem, 2.1vw, 1.85rem);
+  --text-kpi: clamp(1.4rem, 1.8vw, 1.75rem);
+  --text-section: 0.92rem;
+  --text-body: 0.88rem;
+  --text-label: 0.70rem;
+
+  /* Radii & Motion */
+  --radius-card: 10px;
+  --radius-chart: 12px;
+  --radius-control: 8px;
+  --radius-tile: 8px;
+  --radius-pill: 9999px;
+  --ease-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Global App Canvas */
+html, body, [class*="css"] {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+}
+
+.stApp {
+  background-color: var(--bg-canvas) !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+}
+
+.stApp::before,
+.stApp::after {
+  display: none !important;
+}
+
+/* Main container spacing */
+.block-container {
+  padding-top: 1.25rem !important;
+  padding-bottom: 2.5rem !important;
+  max-width: 1440px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Command Bar Header (Pins 1140114461956597535, 350577152266452519)
+   -------------------------------------------------------------------------- */
+.command-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1rem 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.command-bar__left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.command-bar__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.command-bar__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent-primary-soft);
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  color: #60A5FA;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.command-bar h1 {
+  font-family: var(--font-display) !important;
+  font-size: var(--text-hero) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--text-primary) !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.command-bar__subtitle {
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 0;
+  padding-left: 2.65rem;
+}
+
+.command-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: var(--bg-track);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.status-chip--live {
+  background: var(--status-safe-bg);
+  border-color: var(--status-safe-border);
+  color: #4ADE80;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot--safe { background: var(--status-safe); }
+.status-dot--warn { background: var(--status-warn); }
+.status-dot--fraud { background: var(--status-fraud); }
+.status-dot--accent { background: var(--accent-primary); }
+
+/* --------------------------------------------------------------------------
+   KPI Metric Cards (Pins 350577152266452519, 1096485840541234713)
+   -------------------------------------------------------------------------- */
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  padding: 0.95rem 1.05rem;
+  transition: border-color var(--ease-fast), background-color var(--ease-fast);
+  min-height: 102px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-card:hover {
+  background: var(--bg-surface-elevated);
+  border-color: var(--border-hover);
+}
+
+.kpi-card--accent { border-top-color: var(--accent-primary); }
+.kpi-card--teal { border-top-color: var(--accent-teal); }
+.kpi-card--safe { border-top-color: var(--status-safe); }
+.kpi-card--warn { border-top-color: var(--status-warn); }
+
+.kpi-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.kpi-card__label {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.kpi-card__value {
+  font-family: var(--font-mono);
+  font-size: var(--text-kpi);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0.35rem 0 0.25rem 0;
+}
+
+.kpi-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.kpi-card__sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Section Headers & Helper Copy
+   -------------------------------------------------------------------------- */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.55rem;
+  margin: 1.35rem 0 0.9rem 0;
+}
+
+.section-header__title {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-header__bar {
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--accent-primary);
+}
+
+.section-caption {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: -0.35rem 0 0.85rem 0;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   Primary Navigation Tabs — Underline Style (Pins 219691288069369485, 781656079094608937)
+   -------------------------------------------------------------------------- */
+div[data-baseweb="tab-list"] {
+  gap: 0.25rem !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0.5rem !important;
+}
+
+button[data-baseweb="tab"] {
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 0.7rem 1.15rem !important;
+  min-height: 44px !important;
+  transition: color var(--ease-fast), border-color var(--ease-fast), background-color var(--ease-fast) !important;
+}
+
+button[data-baseweb="tab"]:hover {
+  color: var(--text-primary) !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid var(--accent-primary) !important;
+}
+
+button[data-baseweb="tab"]:focus-visible {
+  outline: 2px solid var(--accent-primary) !important;
+  outline-offset: -2px !important;
+}
+
+div[data-baseweb="tab-highlight"] {
+  background-color: var(--accent-primary) !important;
+  height: 2px !important;
+}
+
+div[data-baseweb="tab-border"] {
+  background-color: var(--border-subtle) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Segmented Control / Radio Mode Switcher (Pin 219691288069369485)
+   -------------------------------------------------------------------------- */
+div[data-testid="stRadio"] > label {
+  font-size: var(--text-label) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: var(--text-muted) !important;
+  margin-bottom: 0.35rem !important;
+}
+
+div[data-testid="stRadio"] div[role="radiogroup"] {
+  background: var(--bg-track) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-control) !important;
+  padding: 0.3rem !important;
+  gap: 0.25rem !important;
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+}
+
+div[data-testid="stRadio"] div[role="radiogroup"] label {
+  color: var(--text-secondary) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  padding: 0.45rem 0.9rem !important;
+  border-radius: 6px !important;
+  min-height: 38px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  transition: background-color var(--ease-fast), color var(--ease-fast) !important;
+  margin: 0 !important;
+}
+
+div[data-testid="stRadio"] div[role="radiogroup"] label:hover {
+  background: var(--bg-surface-elevated) !important;
+  color: var(--text-primary) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Filters, Selectboxes & Number Inputs (Pin 1147010598890593625)
+   -------------------------------------------------------------------------- */
+div[data-testid="stSelectbox"] label,
+div[data-testid="stNumberInput"] label {
+  font-family: var(--font-body) !important;
+  font-size: 0.76rem !important;
+  font-weight: 500 !important;
+  color: var(--text-muted) !important;
+  margin-bottom: 0.2rem !important;
+}
+
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] {
+  background-color: var(--bg-track) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: var(--radius-control) !important;
+  color: var(--text-primary) !important;
+  min-height: 40px !important;
+  transition: border-color var(--ease-fast), box-shadow var(--ease-fast) !important;
+}
+
+div[data-baseweb="select"] > div:hover,
+div[data-baseweb="input"]:hover {
+  border-color: var(--border-hover) !important;
+}
+
+div[data-baseweb="select"] > div:focus-within,
+div[data-baseweb="input"]:focus-within {
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.30) !important;
+}
+
+input[type="number"] {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--text-primary) !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+div[role="combobox"] {
+  color: var(--text-primary) !important;
+  font-size: 0.86rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   Primary Action Button (Pin 219691288069369485)
+   -------------------------------------------------------------------------- */
+.stButton > button {
+  background: var(--accent-primary) !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: var(--radius-control) !important;
+  min-height: 44px !important;
+  padding: 0.65rem 1.4rem !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  transition: background-color var(--ease-fast), border-color var(--ease-fast), transform var(--ease-fast) !important;
+}
+
+.stButton > button:hover {
+  background: var(--accent-primary-hover) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+
+.stButton > button:active {
+  transform: translateY(0) !important;
+}
+
+.stButton > button:focus-visible {
+  outline: 2px solid #93C5FD !important;
+  outline-offset: 2px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Data Table Frame (Pins 444660163238856065, 781656079094608937, 818670038554006609)
+   -------------------------------------------------------------------------- */
+div[data-testid="stDataFrame"],
+div[data-testid="stTable"] {
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-card) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+  margin-bottom: 1rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   Parameter Detail Tiles (Master-Detail Inspection Pattern, Pin 1128714725385903249)
+   -------------------------------------------------------------------------- */
+.param-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.75rem;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.param-tile {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-tile);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: border-color var(--ease-fast), background-color var(--ease-fast);
+}
+
+.param-tile:hover {
+  background: var(--bg-surface-elevated);
+  border-color: var(--border-hover);
+}
+
+.param-tile--highlight {
+  border-left: 3px solid var(--accent-primary);
+  background: #141E30;
+}
+
+.param-tile--risk {
+  border-left: 3px solid var(--status-fraud);
+}
+
+.param-tile__lbl {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.param-tile__val {
+  font-family: var(--font-mono);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.param-tile__sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  margin-top: 0.2rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.pill-badge--safe {
+  background: var(--status-safe-bg);
+  color: #4ADE80;
+  border: 1px solid var(--status-safe-border);
+}
+
+.pill-badge--warn {
+  background: var(--status-warn-bg);
+  color: #FDBA74;
+  border: 1px solid var(--status-warn-border);
+}
+
+.pill-badge--fraud {
+  background: var(--status-fraud-bg);
+  color: #FDA4AF;
+  border: 1px solid var(--status-fraud-border);
+}
+
+/* --------------------------------------------------------------------------
+   Verdict Banner & Risk Score Card (Pins 444660163238856065, 350577152266452519)
+   -------------------------------------------------------------------------- */
+.verdict-banner {
+  border-radius: var(--radius-card);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.verdict-banner--fraud {
+  border-left: 4px solid var(--status-fraud);
+  border-color: var(--status-fraud-border);
+  background: linear-gradient(90deg, rgba(198, 44, 96, 0.16) 0%, var(--bg-surface) 100%);
+}
+
+.verdict-banner--legit {
+  border-left: 4px solid var(--status-safe);
+  border-color: var(--status-safe-border);
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.14) 0%, var(--bg-surface) 100%);
+}
+
+.verdict-banner__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.70rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.verdict-banner__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.verdict-banner--fraud .verdict-banner__title { color: #FECDD3; }
+.verdict-banner--legit .verdict-banner__title { color: #BBF7D0; }
+
+.verdict-banner__desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Risk Score Panel */
+.risk-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 0.95rem 1.15rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Progress Bar */
+.stProgress > div > div > div > div {
+  background: linear-gradient(90deg, var(--status-safe) 0%, var(--status-warn) 50%, var(--status-fraud) 100%) !important;
+  border-radius: var(--radius-pill) !important;
+  height: 8px !important;
+}
+
+div[role="progressbar"] {
+  background-color: #1F2A3C !important;
+  border-radius: var(--radius-pill) !important;
+  height: 8px !important;
+  border: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Chart / Plot Image Cards (Pins 350577152266452519, 1091489659728359363)
+   -------------------------------------------------------------------------- */
+.chart-card-head {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-bottom: none;
+  border-radius: var(--radius-chart) var(--radius-chart) 0 0;
+  padding: 0.8rem 1rem 0.55rem 1rem;
+  margin-top: 0.25rem;
+}
+
+.chart-card-head__title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.chart-card-head__sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin: 0.15rem 0 0 0;
+}
+
+div[data-testid="stImage"] {
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-chart) !important;
+  padding: 0.85rem !important;
+  box-shadow: none !important;
+  margin-bottom: 1rem !important;
+  transition: border-color var(--ease-fast) !important;
+}
+
+div[data-testid="stImage"]:hover {
+  border-color: var(--border-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Expanders & Alerts
+   -------------------------------------------------------------------------- */
+div[data-testid="stExpander"] {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+}
+
+div[data-testid="stExpander"] details summary {
+  color: var(--text-primary) !important;
+  font-family: var(--font-display) !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+}
+
+div[data-testid="stAlert"] {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-card) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Footer */
+.app-footer {
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.app-footer code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* Hide Streamlit default chrome */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .command-bar__subtitle {
+    padding-left: 0;
+  }
+  .param-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

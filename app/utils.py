@@ -44,7 +44,7 @@ def scale_features(raw_features_df: pd.DataFrame, scaler) -> pd.DataFrame:
     if "Time" in scaled.columns:
         scaled["Hour"] = (scaled["Time"] % 86400) / 3600
         scaled = scaled.drop(columns=["Time"])
-    
+
     # Ensure column order matches scaler training
     cols = ["Hour", "Amount"]
     scaled[cols] = scaler.transform(scaled[cols])
@@ -62,10 +62,10 @@ def predict_transaction(model, scaler, raw_features_df: pd.DataFrame) -> dict:
     """
     scaled_df = scale_features(raw_features_df, scaler)
     prob_smote = float(model.predict_proba(scaled_df)[0, 1])
-    
+
     # Recalibrate probability due to SMOTE training oversampling
     # Training set fraud ratio is ~0.17%
-    beta = 0.00173 
+    beta = 0.00173
     prob = (beta * prob_smote) / max(1e-7, (beta * prob_smote + 1 - prob_smote))
     prob = min(max(prob, 0.0), 1.0)
 
@@ -89,16 +89,9 @@ def get_local_shap_waterfall_fig(model, scaled_features_df: pd.DataFrame):
     """
     Dynamically creates a SHAP TreeExplainer and returns a matplotlib figure
     showing the waterfall plot for the first row of scaled_features_df.
-
-    WHY NO SERIALIZED EXPLAINER:
-    We intentionally avoid pickling the TreeExplainer. Serialized SHAP explainers
-    can cause version-mismatch errors and inflate storage. Because TreeExplainer
-    is cheap to instantiate (it just reads tree structure from the model), we
-    recreate it on-demand.
     """
-    # Use dark style context for the plot
     plt.style.use("dark_background")
-    
+
     explainer = shap.TreeExplainer(model)
     shap_values = explainer(scaled_features_df)
 
@@ -106,69 +99,78 @@ def get_local_shap_waterfall_fig(model, scaled_features_df: pd.DataFrame):
     if len(shap_values.shape) == 3:
         shap_values = shap_values[:, :, 1]
 
-    # Recreate figure with dark slate facecolor matching glass card backgrounds
-    fig, ax = plt.subplots(figsize=(10, 6.5), facecolor="#0b0f19")
-    ax.set_facecolor("#111827")
-    
-    # Generate waterfall plot inside our axis (handle matplotlib>=3.8 tick bug)
+    # Match Pin 1 Clinical Obsidian card surface (#111113)
+    fig, ax = plt.subplots(figsize=(10, 6.2), facecolor="#111113")
+    ax.set_facecolor("#111113")
+
     try:
         shap.plots.waterfall(shap_values[0], max_display=12, show=False)
     except IndexError:
         pass
-    
-    # Target all text elements and set high-contrast colors
+
     ax = fig.gca()
-    ax.set_facecolor("#111827")
+    ax.set_facecolor("#111113")
     current_title = ax.get_title()
-    ax.set_title(current_title, color="#f1f5f9", fontweight="bold", fontsize=13, pad=15)
-    
-    # Format labels, axis text and tick marks
-    ax.tick_params(colors="#94a3b8", labelsize=10)
-    ax.xaxis.label.set_color("#cbd5e1")
-    ax.yaxis.label.set_color("#cbd5e1")
-    
-    # Lighten text elements inside the waterfall plot
+    ax.set_title(current_title, color="#FAFAFA", fontweight="bold", fontsize=12, pad=14)
+
+    ax.tick_params(colors="#8B8B94", labelsize=9.5)
+    ax.xaxis.label.set_color("#A1A1AA")
+    ax.yaxis.label.set_color("#A1A1AA")
+
+    for spine in ax.spines.values():
+        spine.set_edgecolor("#232326")
+
     for txt in ax.texts:
-        txt.set_color("#f8fafc")
+        txt.set_color("#FAFAFA")
         txt.set_fontsize(9)
-        
+
     plt.tight_layout()
     return fig
 
 
 def get_risk_badge_html(risk_level: str, probability: float) -> str:
-    """Returns styled HTML for a colour-coded risk badge."""
+    """
+    Returns styled HTML for a SET-002 full-pill risk badge with a leading 6px status dot.
+    Matches Pinterest discovery refs (pins 444660163238856065, 350577152266452519).
+    """
     color_map = {
         "Low": {
-            "bg": "rgba(16, 185, 129, 0.12)",
-            "border": "rgba(16, 185, 129, 0.4)",
-            "text": "#10b981",
-            "glow": "rgba(16, 185, 129, 0.25)"
+            "bg": "rgba(34, 197, 94, 0.12)",
+            "border": "rgba(34, 197, 94, 0.32)",
+            "text": "#4ADE80",
+            "dot": "#22C55E",
         },
         "Medium": {
-            "bg": "rgba(245, 158, 11, 0.12)",
-            "border": "rgba(245, 158, 11, 0.4)",
-            "text": "#f59e0b",
-            "glow": "rgba(245, 158, 11, 0.25)"
+            "bg": "rgba(250, 134, 23, 0.12)",
+            "border": "rgba(250, 134, 23, 0.35)",
+            "text": "#FDBA74",
+            "dot": "#FA8617",
         },
         "High": {
-            "bg": "rgba(239, 68, 68, 0.12)",
-            "border": "rgba(239, 68, 68, 0.4)",
-            "text": "#ef4444",
-            "glow": "rgba(239, 68, 68, 0.35)"
-        }
+            "bg": "rgba(198, 44, 96, 0.14)",
+            "border": "rgba(225, 29, 72, 0.40)",
+            "text": "#FDA4AF",
+            "dot": "#E11D48",
+        },
     }
-    style = color_map.get(risk_level, {
-        "bg": "rgba(107, 114, 128, 0.12)",
-        "border": "rgba(107, 114, 128, 0.4)",
-        "text": "#9ca3af",
-        "glow": "rgba(107, 114, 128, 0.15)"
-    })
+    style = color_map.get(
+        risk_level,
+        {
+            "bg": "rgba(147, 162, 183, 0.12)",
+            "border": "rgba(147, 162, 183, 0.30)",
+            "text": "#CBD5E1",
+            "dot": "#93A2B7",
+        },
+    )
     return (
-        f'<div style="display:inline-block;padding:8px 22px;border-radius:12px;'
-        f'background:{style["bg"]};border:1px solid {style["border"]};color:{style["text"]};'
-        f'font-size:18px;font-weight:700;box-shadow: 0 0 20px {style["glow"]};'
-        f'backdrop-filter: blur(12px);-webkit-backdrop-filter: blur(12px);'
-        f'letter-spacing: 0.5px;text-transform: uppercase;">'
-        f"{risk_level} Risk &nbsp;•&nbsp; {probability*100:.1f}%</div>"
+        f'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">'
+        f'<span style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;'
+        f'border-radius:9999px;background:{style["bg"]};border:1px solid {style["border"]};'
+        f'color:{style["text"]};font-family:\'IBM Plex Sans\',sans-serif;font-size:0.76rem;'
+        f'font-weight:600;letter-spacing:0.05em;text-transform:uppercase;">'
+        f'<span style="width:7px;height:7px;border-radius:50%;background:{style["dot"]};display:inline-block;"></span>'
+        f'{risk_level} Risk</span>'
+        f'<span style="font-family:\'IBM Plex Mono\',monospace;font-variant-numeric:tabular-nums;'
+        f'font-size:1.35rem;font-weight:600;color:#F4F5F7;">{probability*100:.2f}%</span>'
+        f'</div>'
     )

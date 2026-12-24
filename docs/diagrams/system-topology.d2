@@ -1,0 +1,158 @@
+direction: right
+
+vars: {
+  d2-config: {
+    theme-id: 200
+    pad: 28
+  }
+}
+
+style: {
+  fill: "#09090B"
+}
+
+title: {
+  label: "Sentinel — System Topology"
+  near: top-center
+  shape: text
+  style: {
+    font-size: 22
+    bold: true
+    font-color: "#FAFAFA"
+  }
+}
+
+frontend: Frontend Layer {
+  style: {
+    fill: "#111113"
+    stroke: "#27272A"
+    border-radius: 12
+    font-color: "#A1A1AA"
+  }
+
+  web: "Sentinel Risk Terminal\nReact 18 · Vite 6 · Tailwind\nPort 5173" {
+    style: {
+      fill: "#18181B"
+      stroke: "#FAFAFA"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#FAFAFA"
+    }
+  }
+
+  streamlit: "Legacy Dashboard (Backup)\nStreamlit 1.58\nPort 8501" {
+    style: {
+      fill: "#141416"
+      stroke: "#3F3F46"
+      stroke-dash: 4
+      border-radius: 8
+      font-color: "#A1A1AA"
+    }
+  }
+}
+
+backend: Inference Service (Port 8000) {
+  style: {
+    fill: "#111113"
+    stroke: "#27272A"
+    border-radius: 12
+    font-color: "#A1A1AA"
+  }
+
+  fastapi: "FastAPI + Pydantic v2\napi/main.py" {
+    style: {
+      fill: "#18181B"
+      stroke: "#22C55E"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#FAFAFA"
+    }
+  }
+
+  predict: "POST /predict\nScale → XGBoost → Bayes (β=0.00173)" {
+    style: {
+      fill: "#141416"
+      stroke: "#3F3F46"
+      border-radius: 8
+      font-color: "#E4E4E7"
+    }
+  }
+
+  shap: "TreeSHAP Explainer\nOn-Demand Dark Waterfall" {
+    style: {
+      fill: "#141416"
+      stroke: "#EF4444"
+      border-radius: 8
+      font-color: "#FCA5A5"
+    }
+  }
+
+  charts: "GET /api/charts/*\nCached Eval & SHAP JSON" {
+    style: {
+      fill: "#141416"
+      stroke: "#3F3F46"
+      border-radius: 8
+      font-color: "#E4E4E7"
+    }
+  }
+
+  fastapi -> predict
+  predict -> shap
+  fastapi -> charts
+}
+
+artifacts: Serialized Artifacts & Data {
+  style: {
+    fill: "#111113"
+    stroke: "#27272A"
+    border-radius: 12
+    font-color: "#A1A1AA"
+  }
+
+  models: "models/\nxgboost_model.joblib\nscaler.joblib\ntraining_summary.joblib" {
+    shape: cylinder
+    style: {
+      fill: "#18181B"
+      stroke: "#52525B"
+      font-color: "#FAFAFA"
+    }
+  }
+
+  data: "data/test_samples.csv\n2,098 Held-Out Rows" {
+    shape: cylinder
+    style: {
+      fill: "#18181B"
+      stroke: "#52525B"
+      font-color: "#FAFAFA"
+    }
+  }
+}
+
+frontend.web -> backend.fastapi: "Vite Proxy\n/api · /predict · /health" {
+  style: {
+    stroke: "#FAFAFA"
+    font-color: "#A1A1AA"
+  }
+}
+
+frontend.streamlit -> backend.fastapi: "HTTP JSON" {
+  style: {
+    stroke: "#52525B"
+    stroke-dash: 4
+    font-color: "#71717A"
+  }
+}
+
+backend.predict -> artifacts.models: "load & infer" {
+  style: {
+    stroke: "#22C55E"
+    font-color: "#4ADE80"
+  }
+}
+
+backend.charts -> artifacts.data: "cache at startup" {
+  style: {
+    stroke: "#A1A1AA"
+    font-color: "#8B8B94"
+  }
+}

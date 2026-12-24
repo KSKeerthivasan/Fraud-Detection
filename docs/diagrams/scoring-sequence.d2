@@ -1,0 +1,26 @@
+shape: sequence_diagram
+
+vars: {
+  d2-config: {
+    theme-id: 200
+    pad: 24
+  }
+}
+
+analyst: Fraud Analyst
+ui: "Sentinel UI\n(React :5173)"
+api: "FastAPI\n(:8000)"
+ml: "XGBoost +\nTreeSHAP"
+
+analyst -> ui: Click flagged row (TX #8615)
+ui -> api: "GET /api/transactions/8615"
+api -> ui: "30 raw features + Class=1"
+ui -> analyst: "Slide-over Inspector opens\n(V14, V17, V12, V4 risk tiles)"
+
+analyst -> ui: Click "Score with XGBoost + SHAP"
+ui -> api: "POST /predict (JSON payload)"
+api -> ml: "RobustScaler → predict_proba → Bayes β"
+ml -> ml: "TreeExplainer waterfall (#111113)"
+ml -> api: "class=1 · prob=0.9933 · PNG base64"
+api -> ui: "200 OK JSON response"
+ui -> analyst: "Verdict Banner + Probability Bar\n+ Dark SHAP Waterfall"

@@ -1,0 +1,153 @@
+direction: down
+
+vars: {
+  d2-config: {
+    theme-id: 200
+    pad: 28
+  }
+}
+
+style: {
+  fill: "#09090B"
+}
+
+title: {
+  label: "ML Training & Recalibration Pipeline"
+  near: top-center
+  shape: text
+  style: {
+    font-size: 22
+    bold: true
+    font-color: "#FAFAFA"
+  }
+}
+
+raw: "Kaggle creditcard.csv\n284,807 Transactions · 0.17% Fraud" {
+  shape: cylinder
+  style: {
+    fill: "#18181B"
+    stroke: "#52525B"
+    font-color: "#FAFAFA"
+  }
+}
+
+prep: "Feature Engineering\nTime → Cyclical Hour · RobustScaler" {
+  style: {
+    fill: "#111113"
+    stroke: "#3F3F46"
+    border-radius: 8
+    font-color: "#FAFAFA"
+  }
+}
+
+split: "Stratified 80 / 20 Split" {
+  shape: diamond
+  style: {
+    fill: "#18181B"
+    stroke: "#FAFAFA"
+    font-color: "#FAFAFA"
+  }
+}
+
+train_fold: Leak-Proof Training Pipeline {
+  style: {
+    fill: "#111113"
+    stroke: "#27272A"
+    border-radius: 12
+    font-color: "#A1A1AA"
+  }
+
+  smote: "SMOTE (Train Fold Only)\nimblearn.Pipeline · Zero Leakage" {
+    style: {
+      fill: "#18181B"
+      stroke: "#EF4444"
+      border-radius: 8
+      font-color: "#FCA5A5"
+    }
+  }
+
+  cv: "RandomizedSearchCV\n5-Fold StratifiedKFold · F1 Metric" {
+    style: {
+      fill: "#18181B"
+      stroke: "#3F3F46"
+      border-radius: 8
+      font-color: "#FAFAFA"
+    }
+  }
+
+  models: "Model Benchmark\nLogReg · Random Forest · XGBoost" {
+    style: {
+      fill: "#18181B"
+      stroke: "#22C55E"
+      border-radius: 8
+      font-color: "#4ADE80"
+    }
+  }
+
+  smote -> cv -> models
+}
+
+test_set: "Held-Out Test Set\nUnseen Distribution" {
+  style: {
+    fill: "#111113"
+    stroke: "#52525B"
+    border-radius: 8
+    font-color: "#E4E4E7"
+  }
+}
+
+calib: "Bayesian Prior Recalibration\nP = (β·P_smote) / (β·P_smote + 1 − P_smote)\nβ = 0.00173" {
+  style: {
+    fill: "#18181B"
+    stroke: "#FAFAFA"
+    stroke-width: 2
+    border-radius: 8
+    font-color: "#FAFAFA"
+  }
+}
+
+outputs: Production Outputs {
+  style: {
+    fill: "#111113"
+    stroke: "#27272A"
+    border-radius: 12
+    font-color: "#A1A1AA"
+  }
+
+  metrics: "Evaluation Suite\nPR-AUC 0.870 · ROC-AUC 0.982\nBrier Score 0.0004" {
+    style: {
+      fill: "#18181B"
+      stroke: "#22C55E"
+      border-radius: 8
+      font-color: "#4ADE80"
+    }
+  }
+
+  explain: "SHAP Explainability\nBeeswarm · Gain · Waterfall" {
+    style: {
+      fill: "#18181B"
+      stroke: "#EF4444"
+      border-radius: 8
+      font-color: "#FCA5A5"
+    }
+  }
+}
+
+raw -> prep -> split
+split -> train_fold.smote: "80% Train" {
+  style: {
+    stroke: "#FAFAFA"
+    font-color: "#A1A1AA"
+  }
+}
+split -> test_set: "20% Test" {
+  style: {
+    stroke: "#71717A"
+    stroke-dash: 4
+    font-color: "#71717A"
+  }
+}
+train_fold.models -> calib
+test_set -> calib
+calib -> outputs.metrics
+calib -> outputs.explain
