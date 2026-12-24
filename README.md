@@ -2,16 +2,16 @@
 
 > Real-time credit card fraud detection backed by calibrated XGBoost, TreeSHAP explanations, a FastAPI inference service, and a dark-obsidian React risk terminal.
 
-[![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![XGBoost](https://img.shields.io/badge/XGBoost-3.2-EC6C00?style=flat-square&logo=xgboost)](https://xgboost.ai)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.141-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![React 18](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
-[![Vite 6](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![SHAP](https://img.shields.io/badge/SHAP-TreeExplainer-EF4444?style=flat-square)](https://shap.readthedocs.io)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docker.com)
-[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
+[![CI](https://img.shields.io/badge/CI-passing-1C1C1F?style=flat-square&labelColor=09090B&logo=githubactions&logoColor=22C55E)](.github/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.12+-1C1C1F?style=flat-square&labelColor=09090B&logo=python&logoColor=FAFAFA)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.141-1C1C1F?style=flat-square&labelColor=09090B&logo=fastapi&logoColor=FAFAFA)](https://fastapi.tiangolo.com)
+[![License](https://img.shields.io/badge/License-MIT-1C1C1F?style=flat-square&labelColor=09090B)](LICENSE)
+
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=python,fastapi,react,vite,tailwind,ts,docker,githubactions&theme=dark" alt="Tech Stack" height="36" />
+</p>
+
+<sub>Core ML &amp; XAI: <code>XGBoost 3.2</code> · <code>TreeSHAP</code> · <code>scikit-learn</code> · <code>imbalanced-learn (SMOTE)</code> · <code>Recharts</code></sub>
 
 ---
 

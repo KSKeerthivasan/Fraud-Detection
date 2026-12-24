@@ -57,6 +57,13 @@ All pins were discovered live on `in.pinterest.com` with **`Less AI`** enabled (
 - **Custom Dark-Obsidian SVGs** (`docs/assets/*.svg`) — Zero-dependency vector diagrams styled to match Sentinel's `#09090B` / `#111113` / `#22C55E` / `#EF4444` palette.
 - **Pillow (PIL) Browser Framer** (`docs/scripts/frame_screenshots.py`) — Local Python script that wraps raw `1440×900` screenshots into obsidian macOS browser frames with drop shadows and hairline borders (local alternative to Shotcandy/KromaStudio).
 
+### README Badges, Icons & Presentation Services
+| Tool / Service | Repo / Site | What It Was Used For |
+| :--- | :--- | :--- |
+| **Shields.io** | [`badges/shields`](https://github.com/badges/shields) · https://shields.io | Monochrome obsidian top signal badges (`CI`, `Python 3.12+`, `FastAPI 0.141`, `License: MIT`) styled with `labelColor=09090B&color=1C1C1F&style=flat-square` |
+| **Skill Icons** | [`tandpfun/skill-icons`](https://github.com/tandpfun/skill-icons) · https://skillicons.dev | Unified dark rounded tech-stack icon row in `README.md` (`python,fastapi,react,vite,tailwind,ts,docker,githubactions&theme=dark`) |
+| **Pillow (PIL) Browser Framer** | `docs/scripts/frame_screenshots.py` | Local Python script wrapping raw `1440×900` screenshots into obsidian macOS browser window frames with traffic lights, rounded corners, hairline borders, and drop shadows |
+
 ### Additional Open-Source Tools Researched (Optional Alternatives)
 | Tool | Repo / Site | Best For |
 | :--- | :--- | :--- |
@@ -66,9 +73,24 @@ All pins were discovered live on `in.pinterest.com` with **`Less AI`** enabled (
 | **Shotcandy / Snappify / KromaStudio** | https://snappify.com · https://kromastudio.in | Hosted screenshot framing & README mockups |
 | **Ray.so / Carbon** | https://ray.so · https://carbon.now.sh | Styled code & API `curl` snippet cards |
 
-### Application Stack
-- **Frontend (`web/`):** React 18, Vite 6, TypeScript, Tailwind CSS 3.4, Lucide React, Recharts 2.15
-- **Backend (`api/`):** FastAPI, Pydantic v2, Uvicorn, CORS Middleware
-- **ML & Explainability (`src/`, `app/utils.py`):** XGBoost 3.2, scikit-learn, imbalanced-learn (SMOTE), SHAP (`TreeExplainer`), Pandas, NumPy, Joblib, Matplotlib
-- **Legacy Backup (`app/`):** Streamlit 1.58 (preserved untouched in `app/app.py` with `app/tokens.css`)
-- **Testing & Version Control:** pytest, Git, GitHub, GitHub Actions CI/CD, Docker / Docker Compose
+### Application Stack & Exact Purpose
+| Layer | Tool / Library | What It Was Used For |
+| :--- | :--- | :--- |
+| **Frontend Core (`web/`)** | React 18, TypeScript, Vite 6 | SPA shell, typed API client, fast HMR dev server & `/api` proxy to FastAPI `:8000` |
+| **Styling & Icons (`web/`)** | Tailwind CSS 3.4, Lucide React | Pure obsidian design tokens (`#09090B` / `#111113`), hairline borders, crisp outline icons |
+| **Interactive Charts (`web/`)** | Recharts 2.15 | Model Benchmark Bar Chart, Threshold Sensitivity Line Chart, ROC & PR Area Charts, Calibration Curve, Model Radar |
+| **Backend API (`api/`)** | FastAPI, Pydantic v2, Uvicorn, CORS | REST endpoints (`/health`, `/predict`, `/api/overview`, `/api/transactions`, `/api/metrics`, `/api/charts/*`, `/api/figures/*`), schema validation, startup chart caching |
+| **ML & Calibration (`src/`, `app/`)** | XGBoost 3.2, scikit-learn, imbalanced-learn (SMOTE), Joblib | Stratified CV training, leak-proof SMOTE inside pipeline, Bayesian recalibration (`β = 0.00173`), artifact serialization |
+| **Explainability (`api/`, `app/`)** | SHAP (`TreeExplainer`), Matplotlib | On-demand dark-themed (`#111113`) local waterfall plots + global mean `|SHAP|` & diverging attribution data |
+| **Data Processing** | Pandas, NumPy | Feature scaling (`RobustScaler`), cyclical `Hour` engineering, pagination, sorting, filtering |
+| **Legacy Backup (`app/`)** | Streamlit 1.58 | Preserved untouched fallback dashboard (`app/app.py`, `app/tokens.css`) |
+| **Testing & CI/CD** | pytest, Git, GitHub, GitHub Actions, Docker / Compose | Contract tests (`tests/test_api.py`), automated CI pipeline (`.github/workflows/ci.yml`), container builds |
+
+### Repository Artifacts Created
+- `design-system.md` — Locked 12-dimension UI/UX design specification (`SET-002`)
+- `docs/DESIGN_AND_TOOLS.md` — Complete catalog of Pinterest pins, AI skills, repos & tools (this document)
+- `docs/diagrams/*.d2` — Editable D2 diagram source files (`system-topology.d2`, `ml-pipeline.d2`, `scoring-sequence.d2`)
+- `docs/assets/*.svg` — Dark-obsidian architecture, ML pipeline & sequence SVGs
+- `docs/assets/*-framed.png` — Browser-framed `1440×900` live Sentinel screenshots
+- `docs/scripts/frame_screenshots.py` — Reproducible local screenshot framer
+- `web/public/favicon.svg` — Custom obsidian shield favicon (eliminates `/favicon.ico` 404)
